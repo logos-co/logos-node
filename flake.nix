@@ -3,7 +3,10 @@
 
   nixConfig = {
     extra-substituters = [ "https://cache.nix.logos.co/public" ];
-    extra-trusted-public-keys = [ "public:l4HrXgL4nw246+LBh2SOJyhz64BoGegOYLheT/iIAPU=" ];
+    extra-trusted-public-keys = [
+      "public:l4HrXgL4nw246+LBh2SOJyhz64BoGegOYLheT/iIAPU="
+      "public:zaDAOkd+E3cQyFm9J7qejQYd9HoLJc1SJvnk68hNWeI="
+    ];
   };
 
   # Keep upstream development-only inputs as sources; share identical build graphs.
@@ -24,12 +27,8 @@
       url = "github:logos-co/logos-standalone-app/fdc5ff120a7e493749d7969af6b9f8cd137a0f71";
       flake = false;
     };
-    libp2p-cli-source = {
-      url = "github:logos-co/logos-logoscore-cli/4e8c7395f631a89c4fb849a27bfda2b4157ed3d2";
-      flake = false;
-    };
     blockchain = {
-      url = "github:logos-blockchain/logos-blockchain-module/0.3.4";
+      url = "github:logos-blockchain/logos-blockchain-module/0.4.0";
       inputs.logos-module-builder.follows = "module-builder";
     };
     module-builder = {
@@ -96,29 +95,8 @@
       };
     };
     delivery = {
-      url = "github:logos-co/logos-delivery-module/v0.3.3";
-      inputs = {
-        liblogos_rln_module.inputs = {
-          liblogos_lez_rln_module.inputs.logos-module-builder.follows = "delivery/liblogos_rln_module/logos-module-builder";
-          logos-module-builder.inputs = {
-            logos-design-system.follows = "design-system-source";
-            logos-test-framework.follows = "test-framework-source";
-            logos-view-module-runtime.follows = "view-runtime-source";
-            logos-standalone-app.follows = "standalone-source";
-            nix-bundle-lgx.follows = "cli/logos-package-downloader-module/logos-module-builder/nix-bundle-lgx";
-            nix-bundle-logos-module-install.follows = "cli/logos-package-manager-module/logos-module-builder/nix-bundle-logos-module-install";
-          };
-        };
-        libp2p_module = {
-          url = "git+https://github.com/logos-co/logos-libp2p-module";
-          inputs = {
-            logos-module-builder.follows = "module-builder";
-            logoscore-cli.follows = "libp2p-cli-source";
-            package-manager.follows = "cli/logos-package-manager";
-          };
-        };
-        logos-module-builder.follows = "module-builder";
-      };
+      url = "github:logos-co/logos-delivery-module/v0.4.0";
+      inputs.logos-module-builder.follows = "module-builder";
     };
     nixpkgs.follows = "cli/nixpkgs";
     storage-patched = {
@@ -126,7 +104,7 @@
       inputs.upstream.follows = "storage";
     };
     storage = {
-      url = "github:logos-co/logos-storage-module/v3.0.2";
+      url = "github:logos-co/logos-storage-module/v3.1.0";
       inputs.logos-module-builder.inputs = {
         logos-design-system.follows = "design-system-source";
         logos-test-framework.follows = "test-framework-source";
@@ -160,11 +138,15 @@
           blockchain.packages.${system}.lib
           storageLib
           delivery.packages.${system}.lib
+          delivery.inputs.rln_module.packages.${system}.lib
+          delivery.inputs.rln_lez_module.packages.${system}.lib
+          delivery.inputs.membership_allocation_client_module.packages.${system}.lib
+          delivery.inputs.libp2p_module.packages.${system}.lib
         ];
       };
       node = pkgs.stdenvNoCC.mkDerivation {
         pname = "logos-node";
-        version = "0.3.0";
+        version = "0.4.0";
         src = pkgs.lib.fileset.toSource {
           root = ./.;
           fileset = pkgs.lib.fileset.unions [

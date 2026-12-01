@@ -221,6 +221,16 @@ class LauncherTests(unittest.TestCase):
         delivery = node.read_json(paths[2])
         self.assertEqual(len(delivery['kernelConf']['nodekey']), 64)
         self.assertEqual(node.read_json(paths[1])['data-dir'], str(self.root / 'storage'))
+        self.assertEqual(node.read_json(paths[1])['network'], 'logos.test')
+
+    def test_existing_storage_configuration_selects_testnet(self):
+        settings = self.initialize()
+        storage_path = self.root / 'storage.json'
+        storage = node.read_json(storage_path)
+        del storage['network']
+        node.write_json(storage_path, storage)
+        self.n.initialize(settings)
+        self.assertEqual(node.read_json(storage_path)['network'], 'logos.test')
 
     def test_partial_initialization_does_not_retry_key_generation(self):
         settings = self.n.settings({}, None)

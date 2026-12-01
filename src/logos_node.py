@@ -198,6 +198,13 @@ class Node:
         if complete.exists():
             if not all(p.is_file() and p.stat().st_size for p in expected):
                 raise NodeError("configuration is missing; restore a backup, do not regenerate keys")
+            storage_path = self.root / "storage.json"
+            storage = read_json(storage_path)
+            if not isinstance(storage, dict):
+                raise NodeError("invalid Storage configuration")
+            if storage.get("network") != "logos.test":
+                storage["network"] = "logos.test"
+                write_json(storage_path, storage)
             return
         if any(p.exists() for p in expected):
             raise NodeError("unmarked configuration exists; refusing to replace it")
@@ -223,7 +230,8 @@ class Node:
             storage = json.loads(storage)
         if not isinstance(storage, dict) or not storage:
             raise NodeError("Storage returned invalid default configuration")
-        storage.update({"data-dir": str(self.root / "storage"), "listen-port": ports["storage"]})
+        storage.update({"data-dir": str(self.root / "storage"), "listen-port": ports["storage"],
+                        "network": "logos.test"})
         write_json(expected[1], storage)
         # Delivery's nodekey is a secp256k1 scalar encoded as 64 hex digits.
         order = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141

@@ -1,13 +1,13 @@
 diff --git a/src/storage_module_plugin.cpp b/src/storage_module_plugin.cpp
 --- a/src/storage_module_plugin.cpp
 +++ b/src/storage_module_plugin.cpp
-@@ -565,6 +565,11 @@ constexpr int configVersion = 3;
- namespace {
+@@ -746,6 +746,11 @@ json migrateV4toV5(json obj, const fs::path& persistencePath) {
  
- std::string storageHome() {
+ // Old configuration file before version 5.
+ fs::path legacyConfigPath() {
 +    const char* storage_home = std::getenv("LOGOS_STORAGE_HOME");
 +    if (storage_home && *storage_home) {
-+        return storage_home;
++        return fs::path(storage_home) / "config.json";
 +    }
 +
      const char* home = std::getenv("HOME");

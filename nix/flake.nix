@@ -1,7 +1,7 @@
 {
   description = "Storage with configurable private state";
 
-  inputs.upstream.url = "github:logos-co/logos-storage-module/v3.0.2";
+  inputs.upstream.url = "github:logos-co/logos-storage-module/v3.1.0";
 
   outputs =
     { upstream, ... }:

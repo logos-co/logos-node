@@ -6,13 +6,13 @@
 > The longer-term goal is a reviewed, tested and maintained way to run a Logos node with one command.
 > We plan to improve binary cache coverage and simplify dependency management across components.
 
-Run a complete Logos node (testnet v0.3) with one command:
+Run a complete Logos node (testnet v0.4) with one command:
 
 ```sh
 nix run github:logos-co/logos-node
 ```
 
-Includes Blockchain 0.3.4, Storage 3.0.2, Delivery 0.3.3 and logosctl 0.3.2.
+Includes Blockchain 0.4.0, Storage 3.1.0, Delivery 0.4.0 and logosctl 0.3.2.
 Nix supplies Python and the other runtime dependencies.
 Supports Linux x86_64; validated on Debian 13.
 
@@ -24,7 +24,7 @@ On multi-user installations, an administrator must allow the cache and its signi
 See the [Debian 13 appendix](#appendix-debian-13) for a configuration example.
 
 Uncached builds can be substantial.
-Build evaluation and Blockchain recompilation were tested within 12 GiB of memory using Nix 2.34.8, two build jobs and two cores per build.
+Build evaluation and Blockchain recompilation were tested within 12 GiB of memory using Nix 2.35.3, two build jobs and two cores per build.
 
 For repeated use, install both commands once:
 
@@ -86,7 +86,7 @@ The launcher does not configure firewall rules.
 Delivery uses its `logos.test` kernel/relay preset and automatic NAT detection unless `--public-ip` is supplied.
 Automatic NAT handling may use router port mapping protocols.
 Storage retains the release's generated mix defaults.
-Blockchain bootstrap peers follow the v0.3 operator guide.
+Blockchain bootstrap peers follow the v0.4 operator guide.
 
 Startup waits for ports to become available so recently closed sockets can clear.
 These checks are advisory: another process can claim a port before module startup.
@@ -153,7 +153,7 @@ Add these settings to `/etc/nix/nix.conf`:
 ```ini
 experimental-features = nix-command flakes
 extra-substituters = https://cache.nix.logos.co/public
-extra-trusted-public-keys = public:l4HrXgL4nw246+LBh2SOJyhz64BoGegOYLheT/iIAPU=
+extra-trusted-public-keys = public:l4HrXgL4nw246+LBh2SOJyhz64BoGegOYLheT/iIAPU= public:zaDAOkd+E3cQyFm9J7qejQYd9HoLJc1SJvnk68hNWeI=
 max-jobs = 2
 cores = 2
 ```
